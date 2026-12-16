@@ -12,10 +12,9 @@
     "build:tokens": "node scripts/build-tokens.mjs",
     "lint:css": "stylelint \"src/**/*.{css,astro}\"",
     "check:tokens": "node scripts/build-tokens.mjs --check",
-    "validate:tokens": "design-system validate --source sites/ncyimby/tokens && design-system validate --source sites/stoside/tokens",
-    "contrast:tokens": "design-system contrast --source sites/ncyimby/tokens && design-system contrast --source sites/stoside/tokens",
-    "lint:inline": "design-system inline src --baseline inline-baseline.json",
-    "lint": "npm run lint:css && npm run lint:inline"
+    "validate:tokens": "for s in sites/*/tokens; do echo \"$s:\"; design-system validate --source \"$s\" || exit 1; done",
+    "contrast:tokens": "for s in sites/*/tokens; do echo \"$s:\"; design-system contrast --source \"$s\" || exit 1; done",
+    "lint:inline": "design-system inline src --baseline inline-baseline.json"
   },
   "engines": {
     "node": ">=22.23.4"

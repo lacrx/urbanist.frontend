@@ -47,12 +47,14 @@ Observed on 2026-12-16 at `599312b`:
 - **S2** WHEN a PR adds a hardcoded colour, spacing, font-size, font-family or radius value
   to a stylesheet, an `.astro` `<style>` block or a style attribute under `src/`, CI SHALL
   fail. Values recorded in `stylelint-suppressions.json` and `inline-baseline.json` SHALL
-  NOT fail.
+  NOT fail. The skeleton loaders and `choropleth-3d-maplibre.module.css` are exempt in
+  `.stylelintrc.json` `ignoreFiles`, because they mimic third-party map styles.
 - **S3** `build:tokens` SHALL import `@lacrx/design-system` from the pinned v0.3.0 tarball
   and SHALL fail loudly if it cannot. Its output SHALL hold no timestamp.
 - **S4** WHEN a Claude Code or pi agent tries to finish with a new violation in a file it
   changed, `scripts/design-gate.sh` SHALL exit 2 with the findings, and the harness SHALL
-  send the agent back once. It SHALL NOT block a second time in the same prompt.
+  send the agent back once. It SHALL NOT block a second time in the same prompt, and
+  SHALL exit 0 when the changed files are clean.
 - **S5** Every text/background pair the sites declare SHALL pass AA in the base theme.
 
 ## Blast radius
@@ -66,8 +68,13 @@ Observed on 2026-12-16 at `599312b`:
   It is the honest cost of a baseline: the ratchet only holds if reviewers read that diff.
 - **The pi extension loads only in a trusted project.** An untrusted session gets no gate,
   and CI still catches the violation at PR time.
-- **The deploy workflow is untouched.** CI is a separate workflow, so a red lint blocks a
-  merge through `ship land`, not a CMS-triggered rebuild.
+- **Deploy now depends on the tarball.** `deploy.yml` is unchanged, and a red lint still
+  blocks only a merge, not a CMS-triggered rebuild. But `npm run build` now runs
+  `build:tokens`, which fails if the tarball is missing; the old script skipped silently.
+  The repo is public and the tag is fixed, so an outage of github.com is the only risk.
+- **Without `origin/main` the gate sees only uncommitted files.** It says so on stderr.
+  CI still checks the committed work.
+- **`yarn.lock` is deleted.** It pinned the old local path and disagreed with npm's lock.
 
 ## Verification
 
@@ -76,7 +83,7 @@ Observed on 2026-12-16 at `599312b`:
 | S1 | `.github/workflows/ci.yml` steps `validate:tokens`, `contrast:tokens`, `check:tokens`; `check:tokens` exited 1 on a planted extra line in `sites/ncyimby/TOKENS.md` (2026-12-16) |
 | S2 | `.github/workflows/ci.yml` steps `lint:css`, `lint:inline`; a planted `padding: 13px` exited 2 both in a new CSS file and appended to the suppressed `walk-audit.module.css`; a planted `style={{ padding: "12px" }}` failed `lint:inline` |
 | S3 | `package.json` devDependency is the v0.3.0 tarball; `scripts/build-tokens.mjs` imports at top level with no catch; two consecutive builds leave `git status` clean |
-| S4 | Claude hook: planted violation gave exit 2, then exit 0 with `stop_hook_active: true`. pi: `pi -p -e .pi/extensions/design-gate.ts` with a planted violation showed one continuation with the findings, then `agent_settled` |
+| S4 | A clean changed `.css` exits 0, and one with a space in its name is linted. Claude hook: planted violation gave exit 2, then exit 0 with `stop_hook_active: true`. pi: `pi -p -e .pi/extensions/design-gate.ts` with a planted violation showed one continuation with the findings, then `agent_settled` |
 | S5 | `npm run contrast:tokens`: ncyimby 7 pairs, stoside 8 pairs pass |
 
 ## Rejected

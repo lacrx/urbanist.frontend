@@ -285,16 +285,34 @@
       "bgHex": "#ffe8cc"
     },
     {
+      "fg": "--text-primary",
+      "bg": "--bg-surface",
+      "fgHex": "#5b2800",
+      "bgHex": "#f5deb3"
+    },
+    {
       "fg": "--text-secondary",
       "bg": "--bg-primary",
       "fgHex": "#7a4e20",
       "bgHex": "#ffe8cc"
     },
     {
+      "fg": "--text-secondary",
+      "bg": "--bg-surface",
+      "fgHex": "#7a4e20",
+      "bgHex": "#f5deb3"
+    },
+    {
       "fg": "--text-muted",
       "bg": "--bg-primary",
       "fgHex": "#805a36",
       "bgHex": "#ffe8cc"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--bg-surface",
+      "fgHex": "#805a36",
+      "bgHex": "#f5deb3"
     },
     {
       "fg": "--btn-text",

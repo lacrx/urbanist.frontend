@@ -8,6 +8,24 @@ import { build, writeIndex } from '@lacrx/design-system';
 
 const check = process.argv.includes('--check');
 
+// Yields [fg, bg] token paths from every com.lacrx.contrast declaration.
+function declaredPairs(site) {
+  const dir = join('sites', site, 'tokens');
+  const pairs = [];
+  const walk = (node, path) => {
+    if (!node || typeof node !== 'object') return;
+    const on = node.$extensions?.['com.lacrx.contrast']?.on;
+    if (on) for (const bg of [on].flat()) pairs.push([path.join('.'), bg]);
+    for (const [key, child] of Object.entries(node)) {
+      if (!key.startsWith('$')) walk(child, [...path, key]);
+    }
+  };
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    walk(JSON.parse(readFileSync(join(dir, file), 'utf8')), []);
+  }
+  return pairs;
+}
+
 function renderManifest(css, site) {
   const tokens = {};
   const varRegex = /\s+--([\w-]+):\s*(.+?);/g;
@@ -51,25 +69,13 @@ function renderManifest(css, site) {
     delete entry.raw;
   }
 
+  // The pairs are the ones the tokens declare, the same list contrast:tokens checks.
   const contrastPairs = [];
-  const fgBgPairs = [
-    ['--text-primary', '--bg-primary'],
-    ['--text-secondary', '--bg-primary'],
-    ['--text-muted', '--bg-primary'],
-    ['--btn-text', '--accent-primary'],
-  ];
-  if (tokens['--status-error-text'] && tokens['--status-error-surface']) {
-    fgBgPairs.push(['--status-error-text', '--status-error-surface']);
-  }
-
-  for (const [fg, bg] of fgBgPairs) {
+  for (const [fgPath, bgPath] of declaredPairs(site)) {
+    const fg = `--${fgPath.replaceAll('.', '-')}`;
+    const bg = `--${bgPath.replaceAll('.', '-')}`;
     if (tokens[fg] && tokens[bg]) {
-      contrastPairs.push({
-        fg,
-        bg,
-        fgHex: tokens[fg].resolved,
-        bgHex: tokens[bg].resolved,
-      });
+      contrastPairs.push({ fg, bg, fgHex: tokens[fg].resolved, bgHex: tokens[bg].resolved });
     }
   }
 

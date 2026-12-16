@@ -11,29 +11,42 @@
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit 0
 
-base=$(git merge-base HEAD origin/main 2>/dev/null || echo HEAD)
-changed=$( { git diff --name-only --diff-filter=ACMR "$base"; git ls-files --others --exclude-standard; } | sort -u)
+# Without origin/main only uncommitted files could be seen, and committed work
+# would pass unchecked, so compare against the last commit and say so.
+if base=$(git merge-base HEAD origin/main 2>/dev/null); then
+  note=""
+else
+  base=HEAD
+  note="(design-gate: no origin/main; checking uncommitted files only)"
+fi
 
-css=$(grep -E '^src/.*\.(css|astro)$' <<<"$changed" || true)
-inline=$(grep -E '^src/.*\.(tsx|jsx|astro)$' <<<"$changed" || true)
-tokens=$(grep -E '^sites/[^/]+/tokens/' <<<"$changed" || true)
-[ -z "$css$inline$tokens" ] && exit 0
+css=() inline=() tokens=0
+while IFS= read -r f; do
+  case "$f" in
+    src/*.css) css+=("$f") ;;
+    src/*.astro) css+=("$f"); inline+=("$f") ;;
+    src/*.tsx | src/*.jsx) inline+=("$f") ;;
+    sites/*/tokens/*) tokens=1 ;;
+  esac
+done < <( { git -c core.quotePath=false diff --name-only --diff-filter=ACMR "$base"
+            git -c core.quotePath=false ls-files --others --exclude-standard; } | sort -u)
+
+[ -n "$note" ] && echo "$note" >&2
+[ ${#css[@]} -eq 0 ] && [ ${#inline[@]} -eq 0 ] && [ $tokens -eq 0 ] && exit 0
 
 out=""
-if [ -n "$css" ]; then
-  # shellcheck disable=SC2086
-  r=$(npx --no-install stylelint $css 2>&1 | grep -v -i 'experimental\|suppressions\|trace-warnings') \
-    || out+=$'\n'"stylelint:"$'\n'"$r"
+if [ ${#css[@]} -gt 0 ]; then
+  r=$(npx --no-install stylelint "${css[@]}" 2>&1)
+  [ $? -ne 0 ] && out+=$'\n'"stylelint:"$'\n'"$(grep -v -i 'experimental\|suppressions\|trace-warnings' <<<"$r")"
 fi
-if [ -n "$inline" ]; then
-  # shellcheck disable=SC2086
+if [ ${#inline[@]} -gt 0 ]; then
   # The "fewer than the baseline" note counts files this subset did not scan.
-  r=$(npx --no-install design-system inline $inline --baseline inline-baseline.json 2>&1) \
-    || out+=$'\n'"style attributes:"$'\n'"$(grep -v 'Fewer findings' <<<"$r")"
+  r=$(npx --no-install design-system inline "${inline[@]}" --baseline inline-baseline.json 2>&1)
+  [ $? -ne 0 ] && out+=$'\n'"style attributes:"$'\n'"$(grep -v 'Fewer findings' <<<"$r")"
 fi
-if [ -n "$tokens" ]; then
-  r=$(npm run -s validate:tokens 2>&1 && npm run -s contrast:tokens 2>&1 && npm run -s check:tokens 2>&1) \
-    || out+=$'\n'"tokens:"$'\n'"$(grep -E 'FAIL|error|Stale|^  /|problem' <<<"$r")"
+if [ $tokens -eq 1 ]; then
+  r=$(npm run -s validate:tokens 2>&1 && npm run -s contrast:tokens 2>&1 && npm run -s check:tokens 2>&1)
+  [ $? -ne 0 ] && out+=$'\n'"tokens:"$'\n'"$(grep -E 'FAIL|error|Stale|^  /|problem' <<<"$r")"
 fi
 
 [ -z "$out" ] && exit 0

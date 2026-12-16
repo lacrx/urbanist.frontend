@@ -17,6 +17,8 @@ export default function (pi: ExtensionAPI) {
 
   pi.on("agent_before_settle", async (event, ctx) => {
     if (retried) return;
+    // An errored or cut-off run is not the agent claiming to be done.
+    if (event.outcome !== "completed") return;
     const script = join(ctx.cwd, "scripts", "design-gate.sh");
     if (!existsSync(script)) return;
 
