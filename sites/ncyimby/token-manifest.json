@@ -15,8 +15,8 @@
     "--color-warm-500": {
       "references": null,
       "layer": "primitive",
-      "resolved": "#a07850",
-      "value": "#a07850"
+      "resolved": "#805a36",
+      "value": "#805a36"
     },
     "--color-warm-600": {
       "references": null,
@@ -189,7 +189,7 @@
     "--text-muted": {
       "references": "--color-warm-500",
       "layer": "semantic",
-      "resolved": "#a07850",
+      "resolved": "#805a36",
       "value": "var(--color-warm-500)"
     },
     "--accent-primary": {
@@ -261,7 +261,7 @@
     "--light-grey": {
       "references": "--text-muted",
       "layer": "alias",
-      "resolved": "#a07850",
+      "resolved": "#805a36",
       "value": "var(--text-muted)"
     },
     "--serif": {
@@ -293,7 +293,7 @@
     {
       "fg": "--text-muted",
       "bg": "--bg-primary",
-      "fgHex": "#a07850",
+      "fgHex": "#805a36",
       "bgHex": "#ffe8cc"
     },
     {
@@ -303,6 +303,5 @@
       "bgHex": "#a63d00"
     }
   ],
-  "site": "ncyimby",
-  "generated": "2026-11-21T20:56:10.092Z"
+  "site": "ncyimby"
 }

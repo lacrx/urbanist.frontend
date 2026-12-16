@@ -9,8 +9,13 @@
     "preview": "astro preview",
     "clean": "rm -rf dist .astro",
     "capture:placeholders": "node scripts/capture-placeholders.js",
-    "build:tokens": "node scripts/build-tokens.js",
-    "lint:css": "stylelint 'src/**/*.css'"
+    "build:tokens": "node scripts/build-tokens.mjs",
+    "lint:css": "stylelint \"src/**/*.{css,astro}\"",
+    "check:tokens": "node scripts/build-tokens.mjs --check",
+    "validate:tokens": "design-system validate --source sites/ncyimby/tokens && design-system validate --source sites/stoside/tokens",
+    "contrast:tokens": "design-system contrast --source sites/ncyimby/tokens && design-system contrast --source sites/stoside/tokens",
+    "lint:inline": "design-system inline src --baseline inline-baseline.json",
+    "lint": "npm run lint:css && npm run lint:inline"
   },
   "engines": {
     "node": ">=22.23.4"
@@ -31,12 +36,13 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@lacrx/design-system": "file:../design-system",
+    "@lacrx/design-system": "https://github.com/lacrx/design-system/archive/refs/tags/v0.3.0.tar.gz",
     "@types/d3-scale": "^4.0.9",
     "better-sqlite3": "^12.9.0",
     "geojson-vt": "^4.0.2",
     "isomorphic-dompurify": "^3.8.0",
     "marked": "^18.0.0",
+    "postcss-html": "^2.0.1",
     "puppeteer": "^24.42.0",
     "stylelint": "^17.16.0",
     "stylelint-declaration-strict-value": "^1.12.1",

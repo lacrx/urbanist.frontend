@@ -6,9 +6,9 @@
   },
   "text": {
     "$type": "color",
-    "primary":   { "$value": "{color.neutral.900}", "$description": "Body text (near-black)" },
-    "secondary": { "$value": "{color.neutral.700}", "$description": "Secondary text" },
-    "muted":     { "$value": "{color.neutral.500}", "$description": "Captions, placeholders" }
+    "primary":   { "$value": "{color.neutral.900}", "$description": "Body text (near-black)", "$extensions": { "com.lacrx.contrast": { "on": ["bg.primary", "bg.surface"], "level": "AA" } } },
+    "secondary": { "$value": "{color.neutral.700}", "$description": "Secondary text", "$extensions": { "com.lacrx.contrast": { "on": ["bg.primary", "bg.surface"], "level": "AA" } } },
+    "muted":     { "$value": "{color.neutral.500}", "$description": "Captions, placeholders", "$extensions": { "com.lacrx.contrast": { "on": ["bg.primary", "bg.surface"], "level": "AA" } } }
   },
   "accent": {
     "$type": "color",
@@ -16,7 +16,7 @@
   },
   "btn": {
     "$type": "color",
-    "text":      { "$value": "{color.neutral.0}", "$description": "Button label on dark bg" }
+    "text":      { "$value": "{color.neutral.0}", "$description": "Button label on dark bg", "$extensions": { "com.lacrx.contrast": { "on": ["accent.primary"], "level": "AA" } } }
   },
   "border": {
     "$type": "color",
@@ -39,7 +39,7 @@
     "error":         { "$value": "{color.status.error}", "$description": "Error messages, destructive actions" },
     "error-surface": { "$value": "{color.status.error-surface}", "$description": "Error background" },
     "error-border":  { "$value": "{color.status.error-border}", "$description": "Error container border" },
-    "error-text":    { "$value": "{color.status.error-text}", "$description": "Error body text" },
+    "error-text":    { "$value": "{color.status.error-text}", "$description": "Error body text", "$extensions": { "com.lacrx.contrast": { "on": ["status.error-surface"], "level": "AA" } } },
     "warning":       { "$value": "{color.status.warning}", "$description": "Warning toasts" }
   },
   "dash": {

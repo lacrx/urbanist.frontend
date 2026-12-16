@@ -105,8 +105,8 @@
     "--color-neutral-500": {
       "references": null,
       "layer": "primitive",
-      "resolved": "#767676",
-      "value": "#767676"
+      "resolved": "#696969",
+      "value": "#696969"
     },
     "--color-neutral-700": {
       "references": null,
@@ -267,7 +267,7 @@
     "--text-muted": {
       "references": "--color-neutral-500",
       "layer": "semantic",
-      "resolved": "#767676",
+      "resolved": "#696969",
       "value": "var(--color-neutral-500)"
     },
     "--accent-primary": {
@@ -417,7 +417,7 @@
     "--light-grey": {
       "references": "--color-neutral-500",
       "layer": "alias",
-      "resolved": "#767676",
+      "resolved": "#696969",
       "value": "var(--color-neutral-500)"
     },
     "--dark-grey": {
@@ -461,7 +461,7 @@
     {
       "fg": "--text-muted",
       "bg": "--bg-primary",
-      "fgHex": "#767676",
+      "fgHex": "#696969",
       "bgHex": "#ffffff"
     },
     {
@@ -477,6 +477,5 @@
       "bgHex": "#fef3f2"
     }
   ],
-  "site": "stoside",
-  "generated": "2026-11-21T20:56:10.116Z"
+  "site": "stoside"
 }
