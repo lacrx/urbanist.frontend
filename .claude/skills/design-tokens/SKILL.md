@@ -30,7 +30,11 @@ set, before a baseline is captured and before any criterion is written.
 2. **Read `sites/<SITE>/DESIGN.md`.** Visual direction, and its do's and don'ts are hard
    constraints rather than suggestions. See **DESIGN.md is law** below.
 
-3. **Load `sites/<SITE>/token-manifest.json`.** Every token name, its `value`, its `resolved`
+3. **Read `sites/<SITE>/TOKENS.md` to choose tokens.** It is the short list: each role with
+   what it is for, its contrast pairs, then the size scales. No colour primitives, on
+   purpose. Use the manifest below to *verify*, not to choose.
+
+   **Load `sites/<SITE>/token-manifest.json`.** Every token name, its `value`, its `resolved`
    concrete value after the whole `var()` chain, its `references` parent, its `layer`
    (`primitive` / `semantic` / `alias`), and `contrastPairs` pre-computed as hex. If it is
    missing, run `npm run build:tokens` first.
@@ -73,6 +77,10 @@ How to generate them:
 4. Add a T2-token criterion per token.
 5. For any foreground/background pair, add a T2-contrast criterion from `contrastPairs`.
 6. Always add one T2-drift criterion, to sweep for hardcoded values the edit introduced.
+   The static half of that sweep is automatic: `scripts/design-gate.sh` runs at stop and
+   lints changed files. The T2 sweep still matters for values set from JS at runtime.
+   Contrast for declared pairs is checked by `npm run contrast:tokens` in CI; add a T2
+   pair only for a combination the token files do not declare.
 
 `references/token-verification.md` holds the `agent-browser eval` snippets: the rgb-to-hex
 helper, the per-element token check, the WCAG contrast computation, and the full T2-drift

@@ -28,7 +28,7 @@
       "0":   { "$value": "#FFFFFF", "$description": "White" },
       "100": { "$value": "#F3F4F6", "$description": "Surface hover" },
       "200": { "$value": "#E2E2E2", "$description": "Light gray border" },
-      "500": { "$value": "#767676", "$description": "Muted text" },
+      "500": { "$value": "#696969", "$description": "Muted text; darkened from #767676 to pass AA on neutral.100" },
       "700": { "$value": "#333333", "$description": "Secondary text" },
       "900": { "$value": "#121212", "$description": "Near-black" }
     }

@@ -1,0 +1,157 @@
+{
+  "src/layouts/BaseLayout.astro": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 6
+    }
+  },
+  "src/styles/global.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 7
+    }
+  },
+  "src/components/ArticleBlocks/article-blocks.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 65
+    }
+  },
+  "src/components/Auth/sign-in.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 43
+    }
+  },
+  "src/components/Byline/byline.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 11
+    }
+  },
+  "src/components/Card/card.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 6
+    }
+  },
+  "src/components/Content/content.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 13
+    }
+  },
+  "src/components/Dashboard/bar-chart.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 10
+    }
+  },
+  "src/components/Dashboard/choropleth-map.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 2
+    }
+  },
+  "src/components/Dashboard/csv-export.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 8
+    }
+  },
+  "src/components/Dashboard/dashboard-layout.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 24
+    }
+  },
+  "src/components/Dashboard/data-table.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 40
+    }
+  },
+  "src/components/Dashboard/filter-toggle-group.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 9
+    }
+  },
+  "src/components/Dashboard/map-legend.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 10
+    }
+  },
+  "src/components/Dashboard/scatter-plot.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 2
+    }
+  },
+  "src/components/Dashboard/section-heading.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 3
+    }
+  },
+  "src/components/Dashboard/skeleton.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 17
+    }
+  },
+  "src/components/Dashboard/stat-tiles.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 14
+    }
+  },
+  "src/components/Dashboard/trend-line-chart.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 2
+    }
+  },
+  "src/components/Dashboard/year-range-slider.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 11
+    }
+  },
+  "src/components/Hero/hero.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 8
+    }
+  },
+  "src/components/Footer/footer.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 5
+    }
+  },
+  "src/components/Nav/nav.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 24
+    }
+  },
+  "src/components/SignupForm/signup-form.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 16
+    }
+  },
+  "src/components/Pagination/pagination.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 9
+    }
+  },
+  "src/components/Vis/timeline.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 9
+    }
+  },
+  "src/components/Vis/vote-visualization.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 16
+    }
+  },
+  "src/components/WalkAudit/walk-audit.module.css": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 171
+    }
+  },
+  "src/pages/articles/[...page].astro": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 4
+    }
+  },
+  "src/pages/data/[...page].astro": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 4
+    }
+  },
+  "src/pages/events/[...page].astro": {
+    "scale-unlimited/declaration-strict-value": {
+      "count": 4
+    }
+  }
+}

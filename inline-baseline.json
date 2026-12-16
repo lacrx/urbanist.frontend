@@ -1,0 +1,7 @@
+{
+  "src/components/Dashboard/AffordabilityDashboard.tsx": 7,
+  "src/components/Dashboard/AffordableUnitsDashboard.tsx": 8,
+  "src/components/Dashboard/DashboardSkeleton.tsx": 8,
+  "src/components/Dashboard/PermittedUnitsDashboard.tsx": 3,
+  "src/components/Vis/skeletons/bar-chart-skeleton.tsx": 2
+}

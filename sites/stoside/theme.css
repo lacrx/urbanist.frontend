@@ -20,7 +20,7 @@
   --color-neutral-0: #ffffff; /** White */
   --color-neutral-100: #f3f4f6; /** Surface hover */
   --color-neutral-200: #e2e2e2; /** Light gray border */
-  --color-neutral-500: #767676; /** Muted text */
+  --color-neutral-500: #696969; /** Muted text; darkened from #767676 to pass AA on neutral.100 */
   --color-neutral-700: #333333; /** Secondary text */
   --color-neutral-900: #121212; /** Near-black */
   --space-xs: 4px;

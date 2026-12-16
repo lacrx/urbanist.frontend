@@ -105,8 +105,8 @@
     "--color-neutral-500": {
       "references": null,
       "layer": "primitive",
-      "resolved": "#767676",
-      "value": "#767676"
+      "resolved": "#696969",
+      "value": "#696969"
     },
     "--color-neutral-700": {
       "references": null,
@@ -267,7 +267,7 @@
     "--text-muted": {
       "references": "--color-neutral-500",
       "layer": "semantic",
-      "resolved": "#767676",
+      "resolved": "#696969",
       "value": "var(--color-neutral-500)"
     },
     "--accent-primary": {
@@ -417,7 +417,7 @@
     "--light-grey": {
       "references": "--color-neutral-500",
       "layer": "alias",
-      "resolved": "#767676",
+      "resolved": "#696969",
       "value": "var(--color-neutral-500)"
     },
     "--dark-grey": {
@@ -453,16 +453,34 @@
       "bgHex": "#ffffff"
     },
     {
+      "fg": "--text-primary",
+      "bg": "--bg-surface",
+      "fgHex": "#121212",
+      "bgHex": "#f3f4f6"
+    },
+    {
       "fg": "--text-secondary",
       "bg": "--bg-primary",
       "fgHex": "#333333",
       "bgHex": "#ffffff"
     },
     {
+      "fg": "--text-secondary",
+      "bg": "--bg-surface",
+      "fgHex": "#333333",
+      "bgHex": "#f3f4f6"
+    },
+    {
       "fg": "--text-muted",
       "bg": "--bg-primary",
-      "fgHex": "#767676",
+      "fgHex": "#696969",
       "bgHex": "#ffffff"
+    },
+    {
+      "fg": "--text-muted",
+      "bg": "--bg-surface",
+      "fgHex": "#696969",
+      "bgHex": "#f3f4f6"
     },
     {
       "fg": "--btn-text",
@@ -477,6 +495,5 @@
       "bgHex": "#fef3f2"
     }
   ],
-  "site": "stoside",
-  "generated": "2026-11-21T20:56:10.116Z"
+  "site": "stoside"
 }

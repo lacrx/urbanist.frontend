@@ -5,7 +5,7 @@
 :root {
   --color-warm-100: #ffe8cc; /** Cream background */
   --color-warm-200: #f5deb3; /** Warm surface hover */
-  --color-warm-500: #a07850; /** Muted warm brown */
+  --color-warm-500: #805a36; /** Muted warm brown; darkened from #A07850 to pass AA on warm.100 and warm.200 */
   --color-warm-600: #7a4e20; /** Secondary warm brown */
   --color-warm-800: #5b2800; /** Deep brown */
   --color-warm-900: #a63d00; /** Burnt orange accent */
